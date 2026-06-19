@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel — HuellasFelices</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+/* ════════════════════════════════════════
+   PANEL.CSS — HuellasFelices Dashboard
+════════════════════════════════════════ */
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root {
+  --pri:    #e07b39;
+  --pri-d:  #c4601a;
+  --acc:    #f5c842;
+  --bg:     #fff8f0;
+  --card:   #ffffff;
+  --text:   #3d2b1f;
+  --muted:  #9e7f6a;
+  --border: #f0d9c8;
+  --sb-w:   240px;
+  --top-h:  58px;
+  --r:      14px;
+}
+
+body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); }
+
+/* ════ SIDEBAR ════ */
+.sidebar {
+  position: fixed; top:0; left:0; bottom:0;
+  width: var(--sb-w); background:#3d2b1f;
+  display: flex; flex-direction:column;
+  z-index: 200; transition: transform .3s;
+}
+.sidebar.closed { transform:translateX(calc(-1 * var(--sb-w))); }
+
+.sidebar-logo {
+  display:flex; align-items:center; gap:.7rem;
+  padding:1.2rem 1.3rem; border-bottom:1px solid rgba(255,255,255,.08);
+}
+.sb-paw { font-size:1.8rem; }
+.sb-brand { font-family:'Pacifico',cursive; color:#fff; font-size:1.15rem; }
+
+.nav { flex:1; padding:.8rem 0; overflow-y:auto; }
+.nav-item {
+  display:flex; align-items:center; gap:.8rem;
+  padding:.72rem 1.3rem; color:rgba(255,255,255,.65);
+  font-weight:700; font-size:.88rem; cursor:pointer;
+  text-decoration:none; transition:background .18s, color .18s;
+  border-left:3px solid transparent;
+}
+.nav-item:hover { background:rgba(255,255,255,.07); color:#fff; }
+.nav-item.active { background:rgba(224,123,57,.2); color:var(--acc); border-left-color:var(--acc); }
+
+/* Social + logout */
+.sb-footer { padding:1rem 1.2rem; border-top:1px solid rgba(255,255,255,.08); }
+.sb-social { display:flex; gap:.55rem; justify-content:center; margin-bottom:.9rem; }
+.ss-btn {
+  width:36px; height:36px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; color:#fff;
+  text-decoration:none; transition:transform .2s, box-shadow .2s;
+}
+.ss-btn svg { width:17px; height:17px; }
+.ss-btn:hover { transform:scale(1.18); box-shadow:0 4px 12px rgba(0,0,0,.4); }
+.ss-wa { background:#25d366; }
+.ss-ig { background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%); }
+.ss-fb { background:#1877f2; }
+
+.logout-btn {
+  width:100%; padding:.6rem; background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15); border-radius:8px;
+  color:rgba(255,255,255,.7); font-family:'Nunito',sans-serif;
+  font-size:.83rem; font-weight:700; cursor:pointer; transition:.2s;
+}
+.logout-btn:hover { background:rgba(255,60,60,.25); color:#fff; }
+
+/* ════ TOPBAR ════ */
+.topbar {
+  position:fixed; top:0; left:var(--sb-w); right:0; height:var(--top-h);
+  background:var(--card); border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:1rem; padding:0 1.4rem;
+  z-index:100; transition:left .3s;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.topbar.full { left:0; }
+.menu-btn {
+  background:none; border:none; font-size:1.4rem; cursor:pointer;
+  color:var(--muted); padding:.2rem; line-height:1;
+}
+.topbar-title { font-weight:800; font-size:1.05rem; flex:1; }
+.topbar-user { display:flex; align-items:center; gap:.6rem; }
+.user-av { font-size:1.5rem; }
+.user-info { display:flex; flex-direction:column; line-height:1.2; }
+.user-info span:first-child { font-weight:800; font-size:.88rem; }
+.u-badge {
+  font-size:.72rem; background:var(--pri); color:#fff;
+  border-radius:50px; padding:.1rem .55rem; font-weight:700;
+  text-transform:capitalize;
+}
+
+/* ════ MAIN ════ */
+.main {
+  margin-left:var(--sb-w); margin-top:var(--top-h);
+  padding:1.8rem; min-height:calc(100vh - var(--top-h));
+  transition:margin-left .3s;
+}
+.main.full { margin-left:0; }
+
+/* Secciones */
+.sec { display:none; animation:fadeIn .3s ease; }
+.sec.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.sec-hdr { margin-bottom:1.4rem; }
+.sec-hdr h2 { font-size:1.55rem; font-weight:900; }
+.sec-hdr p  { color:var(--muted); font-size:.88rem; margin-top:.25rem; }
+
+/* Cards */
+.card {
+  background:var(--card); border-radius:var(--r); padding:1.4rem;
+  box-shadow:0 2px 16px rgba(0,0,0,.06); margin-bottom:1.4rem;
+  border:1px solid var(--border);
+}
+.card h3 { font-size:1rem; font-weight:800; margin-bottom:1rem; }
+
+/* Botón primario */
+.btn-pri {
+  padding:.7rem 1.5rem; background:linear-gradient(135deg,var(--pri),var(--pri-d));
+  color:#fff; border:none; border-radius:10px;
+  font-family:'Nunito',sans-serif; font-size:.9rem; font-weight:800;
+  cursor:pointer; transition:transform .15s, box-shadow .2s;
+  box-shadow:0 4px 14px rgba(224,123,57,.35);
+}
+.btn-pri:hover { transform:translateY(-2px); box-shadow:0 7px 20px rgba(224,123,57,.45); }
+
+/* Form grid */
+.fg { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:.8rem 1.2rem; margin-bottom:1rem; }
+.field { display:flex; flex-direction:column; gap:.3rem; }
+.field label { font-size:.76rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+.field input, .field select {
+  padding:.62rem .9rem; border:2px solid var(--border); border-radius:8px;
+  font-family:'Nunito',sans-serif; font-size:.9rem; color:var(--text);
+  background:var(--bg); outline:none; transition:.2s;
+}
+.field input:focus, .field select:focus { border-color:var(--pri); box-shadow:0 0 0 3px rgba(224,123,57,.13); }
+.err { color:#d93025; font-size:.8rem; min-height:1rem; margin-bottom:.4rem; }
+
+/* Stats grid */
+.stats-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:1rem; margin-bottom:1.4rem;
+}
+.stat-card {
+  background:var(--card); border-radius:var(--r); padding:1.1rem 1.3rem;
+  display:flex; align-items:center; gap:.9rem;
+  box-shadow:0 2px 12px rgba(0,0,0,.06); border:1px solid var(--border);
+}
+.stat-card span { font-size:2rem; }
+.stat-card b  { display:block; font-size:1.8rem; font-weight:900; line-height:1; color:var(--pri); }
+.stat-card small { font-size:.78rem; color:var(--muted); font-weight:600; }
+.stat-card.accent { border-left:4px solid var(--pri); }
+
+/* Tables */
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.85rem; }
+thead tr { background:var(--bg); }
+th { padding:.65rem .8rem; text-align:left; font-size:.76rem; text-transform:uppercase;
+  letter-spacing:.5px; color:var(--muted); font-weight:700; white-space:nowrap; }
+td { padding:.65rem .8rem; border-bottom:1px solid var(--border); }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:rgba(224,123,57,.04); }
+.empty { text-align:center; color:var(--muted); padding:1.5rem !important; font-style:italic; }
+.del-btn {
+  background:#fff0f0; border:1px solid #fcc; color:#c0392b; border-radius:6px;
+  padding:.3rem .6rem; font-size:.78rem; cursor:pointer; font-weight:700;
+}
+.del-btn:hover { background:#fcc; }
+.status-badge {
+  display:inline-block; padding:.2rem .7rem; border-radius:50px;
+  font-size:.76rem; font-weight:700; text-transform:capitalize;
+}
+.st-Pendiente  { background:#fff3cd; color:#856404; }
+.st-Aprobado   { background:#d4edda; color:#155724; }
+.st-Rechazado  { background:#f8d7da; color:#721c24; }
+.act-sel {
+  padding:.25rem .5rem; border:1px solid var(--border); border-radius:6px;
+  font-family:'Nunito',sans-serif; font-size:.78rem; cursor:pointer; margin-left:.4rem;
+}
+
+/* ════ CARRUSEL ════ */
+.carousel {
+  position:relative; border-radius:var(--r); overflow:hidden;
+  margin-bottom:1.4rem; height:220px; box-shadow:0 4px 20px rgba(0,0,0,.12);
+}
+.c-track { display:flex; height:100%; transition:transform .5s ease; }
+.c-slide { min-width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+.c-content { text-align:center; color:#fff; padding:1rem; text-shadow:0 2px 8px rgba(0,0,0,.2); }
+.c-content span { font-size:3rem; display:block; margin-bottom:.5rem; }
+.c-content h3   { font-size:1.5rem; font-weight:900; }
+.c-content p    { font-size:.9rem; opacity:.9; margin-top:.3rem; }
+.c-btn {
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,.3); backdrop-filter:blur(4px);
+  border:none; color:#fff; font-size:2rem; width:44px; height:44px;
+  border-radius:50%; cursor:pointer; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  transition:.2s; font-weight:900;
+}
+.c-btn:hover { background:rgba(255,255,255,.55); }
+.c-prev { left:12px; }
+.c-next { right:12px; }
+.c-dots { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:7px; }
+.c-dot {
+  width:9px; height:9px; border-radius:50%;
+  background:rgba(255,255,255,.55); cursor:pointer; transition:.2s;
+  border:none;
+}
+.c-dot.on { background:#fff; transform:scale(1.25); }
+
+/* ════ CHART ════ */
+.chart-wrap { position:relative; }
+canvas { display:block; width:100% !important; }
+.chart-empty { text-align:center; color:var(--muted); font-style:italic; margin-top:.5rem; }
+
+/* ════ BÚSQUEDA ════ */
+.search-bar { margin-bottom:1.2rem; }
+.search-bar input {
+  width:100%; padding:.8rem 1.1rem; border:2px solid var(--border);
+  border-radius:10px; font-family:'Nunito',sans-serif; font-size:1rem;
+  background:var(--bg); outline:none; transition:.2s;
+  margin-bottom:.7rem;
+}
+.search-bar input:focus { border-color:var(--pri); box-shadow:0 0 0 3px rgba(224,123,57,.13); }
+.search-filters { display:flex; gap:1.2rem; flex-wrap:wrap; font-size:.85rem; }
+.search-filters label { display:flex; align-items:center; gap:.35rem; cursor:pointer; font-weight:700; color:var(--muted); }
+.res-group { margin-bottom:1rem; }
+.res-group h4 { font-size:.8rem; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin-bottom:.5rem; }
+.res-item {
+  background:var(--bg); border:1px solid var(--border); border-radius:8px;
+  padding:.65rem 1rem; margin-bottom:.45rem; font-size:.87rem;
+}
+.res-item strong { color:var(--pri); }
+
+/* ════ UBICACIÓN ════ */
+.location-info { display:grid; grid-template-columns:1fr 1.8fr; gap:1.5rem; }
+.loc-details h3 { font-size:1.05rem; margin-bottom:.9rem; }
+.loc-details p  { margin-bottom:.55rem; font-size:.9rem; line-height:1.5; }
+.btn-map { display:inline-block; margin-top:.8rem; text-decoration:none; }
+.map-frame-wrap { border-radius:12px; overflow:hidden; }
+
+/* ════ RESPONSIVE ════ */
+@media(max-width:768px) {
+  .sidebar { transform:translateX(calc(-1 * var(--sb-w))); }
+  .sidebar.open { transform:translateX(0); }
+  .main   { margin-left:0; }
+  .topbar { left:0; }
+  .fg { grid-template-columns:1fr; }
+  .location-info { grid-template-columns:1fr; }
+}
+  </style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="sb-paw">🐾</span>
+    <span class="sb-brand">HuellasFelices</span>
+  </div>
+
+  <nav class="nav">
+    <a class="nav-item active" data-s="inicio"       onclick="goSection('inicio')">
+      <span>🏠</span><span>Inicio</span></a>
+    <a class="nav-item"        data-s="clientes"     onclick="goSection('clientes')">
+      <span>👥</span><span>Registro de Clientes</span></a>
+    <a class="nav-item"        data-s="solicitantes" onclick="goSection('solicitantes')">
+      <span>📋</span><span>Solicitantes</span></a>
+    <a class="nav-item"        data-s="reportes"     onclick="goSection('reportes')">
+      <span>📊</span><span>Reportes de Adopción</span></a>
+    <a class="nav-item"        data-s="busqueda"     onclick="goSection('busqueda')">
+      <span>🔍</span><span>Búsqueda</span></a>
+    <a class="nav-item"        data-s="ubicacion"    onclick="goSection('ubicacion')">
+      <span>📍</span><span>Ubicación</span></a>
+  </nav>
+
+  <div class="sb-footer">
+    <div class="sb-social">
+      <a href="https://wa.me/529613703453" target="_blank" class="ss-btn ss-wa" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </a>
+      <a href="https://instagram.com/Ibris_31uwu" target="_blank" class="ss-btn ss-ig" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="https://facebook.com/Zackske25" target="_blank" class="ss-btn ss-fb" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+    </div>
+    <button class="logout-btn" onclick="logout()">🚪 Cerrar sesión</button>
+  </div>
+</aside>
+
+<!-- ═══ TOPBAR ═══ -->
+<div class="topbar" id="topbar">
+  <button class="menu-btn" onclick="toggleSidebar()" title="Menú">☰</button>
+  <div class="topbar-title" id="topbar-title">Inicio</div>
+  <div class="topbar-user">
+    <span class="user-av">🐾</span>
+    <div class="user-info">
+      <span id="u-name">—</span>
+      <span class="u-badge" id="u-role">—</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main" id="main-content">
+
+  <!-- ── INICIO ── -->
+  <section class="sec active" id="sec-inicio">
+    <div class="sec-hdr">
+      <h2>🏠 Panel de Inicio</h2>
+      <p>Resumen general del centro de adopciones</p>
+    </div>
+
+    <div class="carousel">
+      <div class="c-track" id="cTrack">
+        <div class="c-slide" style="background:linear-gradient(135deg,#e07b39,#f5c842)">
+          <div class="c-content"><span>🐶</span><h3>¡Adopta un amigo!</h3><p>Dale un hogar lleno de amor a un perrito que lo necesita</p></div>
+        </div>
+        <div class="c-slide" style="background:linear-gradient(135deg,#4a90d9,#a8d8ea)">
+          <div class="c-content"><span>🐱</span><h3>Gatitos esperándote</h3><p>Cientos de felinos buscan su familia perfecta cada día</p></div>
+        </div>
+        <div class="c-slide" style="background:linear-gradient(135deg,#5aad5a,#c8f0c8)">
+          <div class="c-content"><span>🐾</span><h3>Cambia una vida</h3><p>Adoptar es el acto de amor más grande que puedes dar</p></div>
+        </div>
+        <div class="c-slide" style="background:linear-gradient(135deg,#b56bbf,#f0c0f0)">
+          <div class="c-content"><span>❤️</span><h3>Familias felices</h3><p>Más de 500 adopciones exitosas nos llenan de orgullo</p></div>
+        </div>
+      </div>
+      <button class="c-btn c-prev" onclick="cSlide(-1)">‹</button>
+      <button class="c-btn c-next" onclick="cSlide(1)">›</button>
+      <div class="c-dots" id="cDots"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><span>👥</span><div><b id="s-cli">0</b><small>Clientes</small></div></div>
+      <div class="stat-card"><span>📋</span><div><b id="s-sol">0</b><small>Solicitantes</small></div></div>
+      <div class="stat-card"><span>🏠</span><div><b id="s-ado">0</b><small>Adopciones</small></div></div>
+      <div class="stat-card"><span>👤</span><div><b id="s-usr">0</b><small>Usuarios</small></div></div>
+    </div>
+
+    <div class="card">
+      <h3>🐾 Últimas adopciones registradas</h3>
+      <div class="table-wrap">
+        <table><thead><tr><th>Mascota</th><th>Especie</th><th>Adoptante</th><th>Fecha</th></tr></thead>
+          <tbody id="tb-ult-ado"><tr><td colspan="4" class="empty">Sin registros aún</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CLIENTES ── -->
+  <section class="sec" id="sec-clientes">
+    <div class="sec-hdr"><h2>👥 Registro de Clientes</h2><p>Administra la información de los clientes del centro</p></div>
+
+    <div class="card">
+      <h3>➕ Agregar nuevo cliente</h3>
+      <div class="fg">
+        <div class="field"><label>Nombre completo</label><input type="text"   id="c-nombre"  placeholder="Nombre del cliente"/></div>
+        <div class="field"><label>Teléfono</label>       <input type="tel"    id="c-tel"     placeholder="Ej: 555-123-4567"/></div>
+        <div class="field"><label>Correo</label>         <input type="email"  id="c-email"   placeholder="cliente@correo.com"/></div>
+        <div class="field"><label>Dirección</label>      <input type="text"   id="c-dir"     placeholder="Calle, Colonia, Ciudad"/></div>
+        <div class="field"><label>Mascota de interés</label>
+          <select id="c-mascota"><option value="Perro">Perro</option><option value="Gato">Gato</option><option value="Otro">Otro</option></select>
+        </div>
+        <div class="field"><label>Notas</label><input type="text" id="c-notas" placeholder="Observaciones (opcional)"/></div>
+      </div>
+      <p class="err" id="c-err"></p>
+      <button class="btn-pri" onclick="guardarCliente()">💾 Guardar Cliente</button>
+    </div>
+
+    <div class="card">
+      <h3>📋 Clientes registrados</h3>
+      <div class="table-wrap">
+        <table><thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Mascota</th><th>Fecha</th><th></th></tr></thead>
+          <tbody id="tb-cli"><tr><td colspan="7" class="empty">No hay clientes registrados</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SOLICITANTES ── -->
+  <section class="sec" id="sec-solicitantes">
+    <div class="sec-hdr"><h2>📋 Solicitantes de Adopción</h2><p>Gestiona las solicitudes de adopción recibidas</p></div>
+
+    <div class="card">
+      <h3>➕ Nueva solicitud</h3>
+      <div class="fg">
+        <div class="field"><label>Nombre completo</label><input type="text"  id="s-nombre"  placeholder="Nombre del solicitante"/></div>
+        <div class="field"><label>Teléfono</label>       <input type="tel"   id="s-tel"     placeholder="555-123-4567"/></div>
+        <div class="field"><label>Correo</label>         <input type="email" id="s-email"   placeholder="correo@ejemplo.com"/></div>
+        <div class="field"><label>Mascota solicitada</label><input type="text" id="s-mascota" placeholder="Nombre o tipo de mascota"/></div>
+        <div class="field"><label>Dirección</label>      <input type="text"  id="s-dir"     placeholder="Domicilio del solicitante"/></div>
+        <div class="field"><label>Motivo de adopción</label><input type="text" id="s-motivo" placeholder="¿Por qué deseas adoptar?"/></div>
+      </div>
+      <p class="err" id="s-err"></p>
+      <button class="btn-pri" onclick="guardarSolicitante()">💾 Registrar Solicitud</button>
+    </div>
+
+    <div class="card">
+      <h3>📋 Lista de solicitudes</h3>
+      <div class="table-wrap">
+        <table><thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Mascota</th><th>Estado</th><th>Fecha</th><th></th></tr></thead>
+          <tbody id="tb-sol"><tr><td colspan="7" class="empty">No hay solicitudes registradas</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REPORTES ── -->
+  <section class="sec" id="sec-reportes">
+    <div class="sec-hdr"><h2>📊 Reportes de Adopción</h2><p>Estadísticas y registros del proceso de adopciones</p></div>
+
+    <div class="stats-grid">
+      <div class="stat-card accent"><span>🏠</span><div><b id="r-total">0</b><small>Total adopciones</small></div></div>
+      <div class="stat-card"><span>🐶</span><div><b id="r-perro">0</b><small>Perros adoptados</small></div></div>
+      <div class="stat-card"><span>🐱</span><div><b id="r-gato">0</b><small>Gatos adoptados</small></div></div>
+      <div class="stat-card"><span>🐾</span><div><b id="r-otro">0</b><small>Otras especies</small></div></div>
+    </div>
+
+    <div class="card">
+      <h3>📈 Adopciones por especie</h3>
+      <div class="chart-wrap">
+        <canvas id="chartEspecies" height="220"></canvas>
+        <p class="chart-empty" id="chart-empty">Registra adopciones para ver la gráfica</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>➕ Registrar nueva adopción</h3>
+      <div class="fg">
+        <div class="field"><label>Nombre del adoptante</label><input type="text" id="a-nombre" placeholder="Nombre completo"/></div>
+        <div class="field"><label>Nombre de la mascota</label><input type="text" id="a-mascota" placeholder="Nombre de la mascota"/></div>
+        <div class="field"><label>Especie</label>
+          <select id="a-especie"><option value="Perro">Perro</option><option value="Gato">Gato</option><option value="Otro">Otro</option></select>
+        </div>
+        <div class="field"><label>Notas</label><input type="text" id="a-notas" placeholder="Observaciones opcionales"/></div>
+      </div>
+      <p class="err" id="a-err"></p>
+      <button class="btn-pri" onclick="guardarAdopcion()">💾 Registrar Adopción</button>
+    </div>
+
+    <div class="card">
+      <h3>📋 Historial de adopciones</h3>
+      <div class="table-wrap">
+        <table><thead><tr><th>#</th><th>Adoptante</th><th>Mascota</th><th>Especie</th><th>Notas</th><th>Fecha</th><th></th></tr></thead>
+          <tbody id="tb-ado"><tr><td colspan="7" class="empty">Sin adopciones registradas</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BÚSQUEDA ── -->
+  <section class="sec" id="sec-busqueda">
+    <div class="sec-hdr"><h2>🔍 Búsqueda</h2><p>Encuentra cualquier registro del sistema</p></div>
+
+    <div class="card">
+      <div class="search-bar">
+        <input type="text" id="buscar-input" placeholder="🔍 Escribe un nombre, correo, estado..." oninput="buscar()"/>
+        <div class="search-filters">
+          <label><input type="checkbox" id="f-cli"  checked onchange="buscar()"/> Clientes</label>
+          <label><input type="checkbox" id="f-sol"  checked onchange="buscar()"/> Solicitantes</label>
+          <label><input type="checkbox" id="f-ado"  checked onchange="buscar()"/> Adopciones</label>
+          <label><input type="checkbox" id="f-usr"  checked onchange="buscar()"/> Usuarios</label>
+        </div>
+      </div>
+      <div id="buscar-results">
+        <p class="empty">Escribe algo para buscar en el sistema...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── UBICACIÓN ── -->
+  <section class="sec" id="sec-ubicacion">
+    <div class="sec-hdr"><h2>📍 Ubicación de la Tienda</h2><p>Encuéntranos en nuestra sede principal</p></div>
+
+    <div class="card">
+      <div class="location-info">
+        <div class="loc-details">
+          <h3>🐾 HuellasFelices — Sede Central</h3>
+          <p>📍 <strong>Dirección:</strong> Tuxtla Gutiérrez, Chiapas, México</p>
+          <p>📞 <strong>Teléfono:</strong> (961) 000-0000</p>
+          <p>✉️ <strong>Email:</strong> contacto@huellas.com</p>
+          <p>🕘 <strong>Horario:</strong> Lun–Vie 9:00–18:00 · Sáb 9:00–14:00</p>
+          <a class="btn-pri btn-map"
+             href="https://www.google.com/maps/place/Tuxtla+Gutiérrez,+Chiapas/"
+             target="_blank">
+            📍 Ver en Google Maps
+          </a>
+        </div>
+        <div class="map-frame-wrap">
+          <iframe
+            title="Ubicación HuellasFelices"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60827.2773793025!2d-93.13369!3d16.75194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ecd8f6cbf2e283%3A0xfe95e5cf51cf4b62!2sTuxtla%20Guti%C3%A9rrez%2C%20Chiapas!5e0!3m2!1ses!2smx!4v1680000000000"
+            width="100%" height="380" style="border:0; border-radius:12px;"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="database.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

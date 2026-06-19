@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HuellasFelices — Acceso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+/* ════════════════════════════════════════
+   AUTH.CSS — HuellasFelices
+════════════════════════════════════════ */
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root {
+  --pri:    #e07b39;
+  --pri-d:  #c4601a;
+  --acc:    #f5c842;
+  --bg:     #fff8f0;
+  --card:   #ffffff;
+  --text:   #3d2b1f;
+  --muted:  #9e7f6a;
+  --border: #f0d9c8;
+  --r:      16px;
+  --sh:     0 12px 50px rgba(224,123,57,.18);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow-x: hidden;
+}
+
+/* ── Huellas fondo ── */
+.paws-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(3,1fr);
+  align-items: center; justify-items: center;
+}
+.paws-bg span { font-size: clamp(3rem,5vw,5.5rem); opacity:.06; transform:rotate(-20deg);
+  animation: pfloat 7s ease-in-out infinite; }
+.paws-bg span:nth-child(2n) { animation-delay:-3s; transform:rotate(15deg); }
+.paws-bg span:nth-child(3n) { animation-delay:-5s; transform:rotate(-40deg); }
+@keyframes pfloat { 0%,100%{transform:translateY(0) rotate(-20deg)} 50%{transform:translateY(-14px) rotate(-20deg)} }
+
+/* ── Layout ── */
+.auth-wrap {
+  position: relative; z-index:1;
+  display: flex; width: min(960px,97vw);
+  background: var(--card); border-radius: var(--r); box-shadow: var(--sh);
+  overflow: hidden; min-height: 580px;
+  animation: slideUp .5s ease both;
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── Hero izquierdo ── */
+.auth-hero {
+  flex: 1.1;
+  background: linear-gradient(145deg, #e07b39 0%, #c4601a 60%, #7b3510 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem 2.5rem;
+}
+.hero-inner { color:#fff; text-align:center; }
+.hero-logo { font-size:4rem; display:block; margin-bottom:.4rem;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); animation: bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.hero-brand { font-family:'Pacifico',cursive; font-size:2.2rem; letter-spacing:1px; }
+.hero-tagline { font-size:.95rem; opacity:.85; margin:.25rem 0 1rem; }
+.hero-desc { font-size:.87rem; opacity:.78; line-height:1.6; max-width:260px; margin:0 auto 1.8rem; }
+
+/* Redes */
+.social-label { font-size:.75rem; opacity:.7; text-transform:uppercase; letter-spacing:1px; margin-bottom:.7rem; }
+.social-row { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; }
+.soc-btn {
+  display:flex; align-items:center; gap:.45rem;
+  padding:.5rem .9rem; border-radius:50px;
+  font-family:'Nunito',sans-serif; font-size:.8rem; font-weight:700;
+  text-decoration:none; transition:transform .2s, box-shadow .2s;
+  color:#fff;
+}
+.soc-btn svg { width:18px; height:18px; flex-shrink:0; }
+.soc-btn:hover { transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,.3); }
+.soc-wa { background:#25d366; }
+.soc-ig { background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+.soc-fb { background:#1877f2; }
+
+/* ── Columna formulario ── */
+.auth-form-col {
+  flex:1; display:flex; align-items:center; justify-content:center; padding:2.5rem 2rem;
+}
+.auth-card { width:100%; max-width:380px; }
+
+/* Tabs */
+.tabs { display:flex; gap:.4rem; background:var(--bg); border-radius:10px; padding:.3rem; margin-bottom:1.5rem; }
+.tab { flex:1; padding:.55rem; border:none; cursor:pointer; border-radius:8px;
+  font-family:'Nunito',sans-serif; font-weight:700; font-size:.88rem;
+  color:var(--muted); background:transparent; transition:all .22s; }
+.tab.active { background:var(--card); color:var(--pri); box-shadow:0 2px 10px rgba(0,0,0,.1); }
+
+/* Form */
+.form-box h2 { font-size:1.2rem; font-weight:800; color:var(--text); margin-bottom:1rem; }
+.hidden { display:none !important; }
+.field { margin-bottom:.9rem; }
+.field label { display:block; font-size:.77rem; font-weight:700; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.5px; margin-bottom:.3rem; }
+.field input, .field select {
+  width:100%; padding:.65rem .95rem; border:2px solid var(--border);
+  border-radius:10px; font-family:'Nunito',sans-serif; font-size:.93rem; color:var(--text);
+  background:var(--bg); outline:none; transition:border-color .2s, box-shadow .2s;
+}
+.field input:focus, .field select:focus {
+  border-color:var(--pri); box-shadow:0 0 0 3px rgba(224,123,57,.15);
+}
+.btn-primary {
+  width:100%; padding:.82rem; margin-top:.3rem;
+  background:linear-gradient(135deg,var(--pri),var(--pri-d));
+  color:#fff; border:none; border-radius:12px;
+  font-family:'Nunito',sans-serif; font-size:.98rem; font-weight:800;
+  cursor:pointer; box-shadow:0 4px 16px rgba(224,123,57,.38);
+  transition:transform .15s, box-shadow .2s;
+}
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 7px 22px rgba(224,123,57,.48); }
+.btn-primary:active { transform:translateY(0); }
+.hint { text-align:center; font-size:.82rem; color:var(--muted); margin-top:.8rem; }
+.hint a { color:var(--pri); font-weight:700; cursor:pointer; }
+.hint-demo { text-align:center; font-size:.77rem; color:var(--muted); margin-top:.5rem; opacity:.7; }
+.error-msg { color:#d93025; font-size:.8rem; min-height:1rem; margin-bottom:.2rem; }
+.success-msg { color:#2d7a3a; font-size:.83rem; font-weight:700; text-align:center; margin-bottom:.3rem; }
+
+@media(max-width:660px) {
+  .auth-hero { display:none; }
+  .auth-form-col { padding:2rem 1.5rem; }
+}
+  </style>
+</head>
+<body>
+
+<div class="paws-bg" aria-hidden="true">
+  <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
+  <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
+  <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
+</div>
+
+<div class="auth-wrap">
+
+  <!-- ── HERO ── -->
+  <div class="auth-hero">
+    <div class="hero-inner">
+      <div class="hero-logo">🐾</div>
+      <h1 class="hero-brand">HuellasFelices</h1>
+      <p class="hero-tagline">Centro de Adopción de Mascotas</p>
+      <p class="hero-desc">
+        Conectamos familias amorosas con mascotas que necesitan un hogar.
+        Juntos hacemos la diferencia. 🐶🐱
+      </p>
+
+      <div class="hero-social">
+        <p class="social-label">Síguenos en redes</p>
+        <div class="social-row">
+
+          <a href="https://wa.me/529613703453" target="_blank" class="soc-btn soc-wa" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <a href="https://instagram.com/Ibris_31uwu" target="_blank" class="soc-btn soc-ig" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://facebook.com/Zackske25" target="_blank" class="soc-btn soc-fb" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <span>Facebook</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FORMULARIO ── -->
+  <div class="auth-form-col">
+    <div class="auth-card">
+
+      <div class="tabs">
+        <button class="tab active" id="tab-login"    onclick="switchTab('login')">Iniciar Sesión</button>
+        <button class="tab"        id="tab-register" onclick="switchTab('register')">Registrarse</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="form-box" id="form-login">
+        <h2>¡Bienvenido de vuelta! 🐶</h2>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" id="login-email" placeholder="correo@ejemplo.com" onkeydown="if(event.key==='Enter')login()"/>
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()"/>
+        </div>
+        <p class="error-msg" id="login-error"></p>
+        <button class="btn-primary" onclick="login()">Entrar al sistema</button>
+        <p class="hint">¿No tienes cuenta? <a onclick="switchTab('register')">Regístrate aquí</a></p>
+        <p class="hint-demo">Demo: admin@huellas.com / admin123</p>
+      </div>
+
+      <!-- REGISTRO -->
+      <div class="form-box hidden" id="form-register">
+        <h2>Crear cuenta nueva 🐱</h2>
+        <div class="field">
+          <label>Nombre completo</label>
+          <input type="text" id="reg-nombre" placeholder="Tu nombre completo"/>
+        </div>
+        <div class="field">
+          <label>Rol en la empresa</label>
+          <select id="reg-rol">
+            <option value="">— Selecciona un rol —</option>
+            <option value="administrador">Administrador</option>
+            <option value="empleado">Empleado</option>
+            <option value="tecnico">Técnico</option>
+            <option value="gerente">Gerente</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" id="reg-email" placeholder="correo@ejemplo.com"/>
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres"/>
+        </div>
+        <div class="field">
+          <label>Confirmar contraseña</label>
+          <input type="password" id="reg-pass2" placeholder="Repite tu contraseña" onkeydown="if(event.key==='Enter')registrar()"/>
+        </div>
+        <p class="error-msg"  id="reg-error"></p>
+        <p class="success-msg hidden" id="reg-ok">✅ ¡Cuenta creada! Redirigiendo...</p>
+        <button class="btn-primary" onclick="registrar()">Crear cuenta</button>
+        <p class="hint">¿Ya tienes cuenta? <a onclick="switchTab('login')">Inicia sesión</a></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="database.js"></script>
+<script>
+  DB.init();
+  if (sessionStorage.getItem('hf_user')) location.href = 'panel.html';
+
+  function switchTab(t) {
+    ['login','register'].forEach(x => {
+      document.getElementById('form-'+x).classList.toggle('hidden', x!==t);
+      document.getElementById('tab-'+x).classList.toggle('active', x===t);
+    });
+  }
+
+  function login() {
+    const email = document.getElementById('login-email').value.trim();
+    const pass  = document.getElementById('login-pass').value;
+    const err   = document.getElementById('login-error');
+    err.textContent = '';
+    if (!email||!pass) { err.textContent='Completa todos los campos.'; return; }
+    const u = DB.loginUsuario(email, pass);
+    if (!u) { err.textContent='Correo o contraseña incorrectos.'; return; }
+    sessionStorage.setItem('hf_user', JSON.stringify(u));
+    location.href = 'panel.html';
+  }
+
+  function registrar() {
+    const nombre = document.getElementById('reg-nombre').value.trim();
+    const rol    = document.getElementById('reg-rol').value;
+    const email  = document.getElementById('reg-email').value.trim();
+    const pass   = document.getElementById('reg-pass').value;
+    const pass2  = document.getElementById('reg-pass2').value;
+    const err    = document.getElementById('reg-error');
+    const ok     = document.getElementById('reg-ok');
+    err.textContent=''; ok.classList.add('hidden');
+    if (!nombre||!rol||!email||!pass||!pass2) { err.textContent='Completa todos los campos.'; return; }
+    if (pass.length<6) { err.textContent='Contraseña mínimo 6 caracteres.'; return; }
+    if (pass!==pass2)  { err.textContent='Las contraseñas no coinciden.'; return; }
+    if (DB.existeCorreo(email)) { err.textContent='Ese correo ya está registrado.'; return; }
+    const u = DB.insertarUsuario({ nombre, rol, correo:email, password:pass });
+    ok.classList.remove('hidden');
+    setTimeout(()=>{ sessionStorage.setItem('hf_user',JSON.stringify(u)); location.href='panel.html'; }, 1400);
+  }
+</script>
+</body>
+</html>
